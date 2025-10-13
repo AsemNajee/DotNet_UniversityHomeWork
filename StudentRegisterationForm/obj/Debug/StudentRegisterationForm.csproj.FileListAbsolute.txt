@@ -1,0 +1,9 @@
+D:\Visual Studio\WindowsForms\StudentRegisterationForm\StudentRegisterationForm\bin\Debug\StudentRegisterationForm.exe.config
+D:\Visual Studio\WindowsForms\StudentRegisterationForm\StudentRegisterationForm\bin\Debug\StudentRegisterationForm.exe
+D:\Visual Studio\WindowsForms\StudentRegisterationForm\StudentRegisterationForm\bin\Debug\StudentRegisterationForm.pdb
+D:\Visual Studio\WindowsForms\StudentRegisterationForm\StudentRegisterationForm\obj\Debug\StudentRegisterationForm.csprojResolveAssemblyReference.cache
+D:\Visual Studio\WindowsForms\StudentRegisterationForm\StudentRegisterationForm\obj\Debug\StudentRegisterationForm.frmRegisteration.resources
+D:\Visual Studio\WindowsForms\StudentRegisterationForm\StudentRegisterationForm\obj\Debug\StudentRegisterationForm.Properties.Resources.resources
+D:\Visual Studio\WindowsForms\StudentRegisterationForm\StudentRegisterationForm\obj\Debug\StudentRegisterationForm.csproj.GenerateResource.Cache
+D:\Visual Studio\WindowsForms\StudentRegisterationForm\StudentRegisterationForm\obj\Debug\StudentRegisterationForm.exe
+D:\Visual Studio\WindowsForms\StudentRegisterationForm\StudentRegisterationForm\obj\Debug\StudentRegisterationForm.pdb
