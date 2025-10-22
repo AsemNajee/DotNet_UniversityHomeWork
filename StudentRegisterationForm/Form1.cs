@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Text.RegularExpressions;
 
 namespace StudentRegisterationForm
 {
@@ -17,14 +18,66 @@ namespace StudentRegisterationForm
             InitializeComponent();
             cmbCountry.Items.Add("Yemen");
         }
+        bool colorChoosed = false;
 
-        private void frmRegisteration_Load(object sender, EventArgs e)
+        private void showValidationError(string text)
         {
+            MessageBox.Show(text, "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
 
+        private void reset(object sender, EventArgs e)
+        {
+            txtEmail.Text = "";
+            txtName.Text = "";
+            txtPassword.Text = "";
+            rdoFamale.Checked = false;
+            rdoMale.Checked = false;
+            colorChoosed = false;
+            lblSelectedcolor.Text = "No Color Selected";
+            dtpBirthdate.Value = DateTime.Now;
+            cmbCountry.SelectedIndex = -1;
+            lblResoult.Text = "";
+            txtName.Focus();
         }
 
         private void submitData(object sender, EventArgs e)
         {
+            if (string.IsNullOrWhiteSpace(txtName.Text))
+            {
+                showValidationError("Name is required");
+                txtName.Focus();
+                return;
+            }
+            if (!Regex.IsMatch(txtEmail.Text, @"^[A-Za-z]([A-Za-z0-9].)*@[A-Za-z0-9]+\.[A-Za-z]+$") /* validation for email*/)
+            {
+                showValidationError("Email is not valid");
+                txtEmail.Focus();
+                return;
+            }
+            if (txtPassword.TextLength < 6 || txtPassword.TextLength > 100)
+            {
+                showValidationError("Password must have 6-100 character");
+                txtPassword.Focus();
+                return;
+            }
+            if (!rdoMale.Checked && !rdoFamale.Checked)
+            {
+                showValidationError("You should choose your gender.");
+                grpGender.Focus();
+                return;
+            }
+            if (!colorChoosed)
+            {
+                showValidationError("You must choose a color.");
+                btnPickColor.Focus();
+                return;
+            }
+            if (dtpBirthdate.Value.Year < DateTime.Now.Year - 10)
+            {
+                showValidationError("Your age must be greater than 10 years");
+                dtpBirthdate.Focus();
+                return;
+            }
             lblResoult.Text = "Name: " + txtName.Text + "\nEmail: " + txtEmail.Text + "\nPassword: " + txtPassword.Text;
             lblResoult.Text += "\nColor: " + lblSelectedcolor.Text + "\nGender: " + (rdoFamale.Checked ? "Female" : "Male") + "\nBirthDate: " + dtpBirthdate.Value.ToShortDateString();
             lblResoult.Text += "\nCountry: " + cmbCountry.SelectedValue;
@@ -35,11 +88,13 @@ namespace StudentRegisterationForm
             ColorDialog cd = new ColorDialog();
             if (cd.ShowDialog() == DialogResult.OK)
             {
+                colorChoosed = true;
                 lblSelectedcolor.Text = ("rgba(" + cd.Color.R + "," + cd.Color.G + "," + cd.Color.B + "," + cd.Color.A + ")");
+                lblSelectedcolor.Text = cd.Color.Name;
             }
             else
             {
-                MessageBox.Show("You should choose color.");
+                MessageBox.Show(String.Format("You should choose color.", 1, 12, 3));
             }
         }
     }

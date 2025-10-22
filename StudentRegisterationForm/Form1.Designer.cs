@@ -47,6 +47,7 @@
             this.dtpBirthdate = new System.Windows.Forms.DateTimePicker();
             this.cmbCountry = new System.Windows.Forms.ComboBox();
             this.btnSubmit = new System.Windows.Forms.Button();
+            this.btnReset = new System.Windows.Forms.Button();
             this.grpGender.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -238,12 +239,23 @@
             this.btnSubmit.UseVisualStyleBackColor = true;
             this.btnSubmit.Click += new System.EventHandler(this.submitData);
             // 
+            // btnReset
+            // 
+            this.btnReset.Location = new System.Drawing.Point(246, 325);
+            this.btnReset.Name = "btnReset";
+            this.btnReset.Size = new System.Drawing.Size(90, 31);
+            this.btnReset.TabIndex = 7;
+            this.btnReset.Text = "Reset";
+            this.btnReset.UseVisualStyleBackColor = true;
+            this.btnReset.Click += new System.EventHandler(this.reset);
+            // 
             // frmRegisteration
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 19F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.LightBlue;
-            this.ClientSize = new System.Drawing.Size(578, 444);
+            this.ClientSize = new System.Drawing.Size(578, 659);
+            this.Controls.Add(this.btnReset);
             this.Controls.Add(this.btnSubmit);
             this.Controls.Add(this.cmbCountry);
             this.Controls.Add(this.dtpBirthdate);
@@ -263,7 +275,6 @@
             this.Controls.Add(this.lblName);
             this.Name = "frmRegisteration";
             this.Text = "Student Registeration Form";
-            this.Load += new System.EventHandler(this.frmRegisteration_Load);
             this.grpGender.ResumeLayout(false);
             this.grpGender.PerformLayout();
             this.ResumeLayout(false);
@@ -292,6 +303,7 @@
         private System.Windows.Forms.DateTimePicker dtpBirthdate;
         private System.Windows.Forms.ComboBox cmbCountry;
         private System.Windows.Forms.Button btnSubmit;
+        private System.Windows.Forms.Button btnReset;
     }
 }
 
