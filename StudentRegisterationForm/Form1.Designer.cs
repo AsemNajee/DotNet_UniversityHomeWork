@@ -48,7 +48,12 @@
             this.cmbCountry = new System.Windows.Forms.ComboBox();
             this.btnSubmit = new System.Windows.Forms.Button();
             this.btnReset = new System.Windows.Forms.Button();
+            this.btnPickImage = new System.Windows.Forms.Button();
+            this.picStudent = new System.Windows.Forms.PictureBox();
+            this.saveJson = new System.Windows.Forms.Button();
+            this.btnReload = new System.Windows.Forms.Button();
             this.grpGender.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picStudent)).BeginInit();
             this.SuspendLayout();
             // 
             // lblName
@@ -249,12 +254,55 @@
             this.btnReset.UseVisualStyleBackColor = true;
             this.btnReset.Click += new System.EventHandler(this.reset);
             // 
+            // btnPickImage
+            // 
+            this.btnPickImage.Location = new System.Drawing.Point(397, 121);
+            this.btnPickImage.Name = "btnPickImage";
+            this.btnPickImage.Size = new System.Drawing.Size(106, 29);
+            this.btnPickImage.TabIndex = 8;
+            this.btnPickImage.Text = "Pick Image";
+            this.btnPickImage.UseVisualStyleBackColor = true;
+            this.btnPickImage.Click += new System.EventHandler(this.btnPickImage_Click);
+            // 
+            // picStudent
+            // 
+            this.picStudent.Location = new System.Drawing.Point(397, 30);
+            this.picStudent.Name = "picStudent";
+            this.picStudent.Size = new System.Drawing.Size(100, 85);
+            this.picStudent.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picStudent.TabIndex = 9;
+            this.picStudent.TabStop = false;
+            // 
+            // saveJson
+            // 
+            this.saveJson.Location = new System.Drawing.Point(360, 325);
+            this.saveJson.Name = "saveJson";
+            this.saveJson.Size = new System.Drawing.Size(90, 31);
+            this.saveJson.TabIndex = 7;
+            this.saveJson.Text = "Save";
+            this.saveJson.UseVisualStyleBackColor = true;
+            this.saveJson.Click += new System.EventHandler(this.save);
+            // 
+            // btnReload
+            // 
+            this.btnReload.Location = new System.Drawing.Point(65, 325);
+            this.btnReload.Name = "btnReload";
+            this.btnReload.Size = new System.Drawing.Size(75, 31);
+            this.btnReload.TabIndex = 10;
+            this.btnReload.Text = "Reload";
+            this.btnReload.UseVisualStyleBackColor = true;
+            this.btnReload.Click += new System.EventHandler(this.btnReload_Click);
+            // 
             // frmRegisteration
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 19F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.LightBlue;
             this.ClientSize = new System.Drawing.Size(578, 659);
+            this.Controls.Add(this.btnReload);
+            this.Controls.Add(this.picStudent);
+            this.Controls.Add(this.btnPickImage);
+            this.Controls.Add(this.saveJson);
             this.Controls.Add(this.btnReset);
             this.Controls.Add(this.btnSubmit);
             this.Controls.Add(this.cmbCountry);
@@ -277,6 +325,7 @@
             this.Text = "Student Registeration Form";
             this.grpGender.ResumeLayout(false);
             this.grpGender.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picStudent)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -304,6 +353,10 @@
         private System.Windows.Forms.ComboBox cmbCountry;
         private System.Windows.Forms.Button btnSubmit;
         private System.Windows.Forms.Button btnReset;
+        private System.Windows.Forms.Button btnPickImage;
+        private System.Windows.Forms.PictureBox picStudent;
+        private System.Windows.Forms.Button saveJson;
+        private System.Windows.Forms.Button btnReload;
     }
 }
 
